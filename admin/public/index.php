@@ -3,6 +3,7 @@ declare(strict_types=1);
 require (getenv('MMGSS_APP_PATH') ?: __DIR__ . '/../../recruitment-app') . '/auth.php';
 require_once (getenv('MMGSS_APP_PATH') ?: __DIR__ . '/../../recruitment-app') . '/jobs.php';
 require (getenv('MMGSS_APP_PATH') ?: __DIR__ . '/../../recruitment-app') . '/layout.php';
+
 $user = requireAdmin();
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -47,10 +48,10 @@ layoutStart('Recruitment overview', $user);
 ?>
 <div class="page-intro">
     <p class="text-secondary">A clear view of every opportunity, from first draft to closed intake.</p><a
-        class="btn btn-primary" href="job.php">＋ Create job posting</a>
+        class="btn btn-primary" href="job.php" class="nav-link"><i class="bi bi-plus-lg"></i>Create</a>
 </div>
 <?php errorAlert($error); ?>
-<div class="row g-3 mb-4"><?php foreach ($counts as $key => $n): ?>
+<div class=" row g-3 mb-4"><?php foreach ($counts as $key => $n): ?>
         <div class="col-6 col-xl-3"><a class="card summary-card" href="?status=<?= e($key) ?>"><span
                     class="text-secondary"><?= e(ucfirst($key)) ?>
                     roles</span><strong><?= e($n) ?></strong><small><?= $key === 'open' ? 'Accepting applications' : ($key === 'closed' ? 'Previous recruitment rounds' : ($key === 'draft' ? 'Ready when you are' : 'Kept for your records')) ?></small></a>
@@ -129,3 +130,24 @@ layoutStart('Recruitment overview', $user);
     </nav>
 </section>
 <?php layoutEnd(); ?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+    <i class="bi bi-house-door"></i>
+    <i class="bi bi-plus-circle"></i>
+    <i class="bi bi-gear"></i>
+    <i class="bi bi-trash"></i>
+</body>
+
+</html>

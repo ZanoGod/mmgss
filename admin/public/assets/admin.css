@@ -40,7 +40,7 @@ a {
 
 .btn {
   font-weight: 600;
-  border-radius: 9px;
+  border-radius: 15px;
   padding: 0.65rem 1rem;
   transition:
     background 0.18s,
@@ -53,7 +53,7 @@ a {
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-primary {
@@ -283,14 +283,72 @@ a {
 .form-actions {
   position: sticky;
   bottom: 0;
-  background: #fffffff5;
+  /* background: #fffffff5; */
   border: 1px solid var(--line);
   padding: 18px;
-  border-radius: 12px;
+  border-radius: 15px;
   margin-top: 24px;
   display: flex;
   justify-content: space-between;
   gap: 15px;
+}
+
+/* Glassy form actions */
+
+.form-actions-glass {
+  position: sticky;
+  bottom: 16px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 8px 10px;
+  border-radius: 20px;
+
+  /* Transparent glass matching sidebar */
+  background: linear-gradient(120deg,
+      rgba(244, 222, 223, 0.20),
+      rgba(255, 255, 255, 0.12) 45%,
+      rgba(200, 231, 232, 0.20));
+
+  /* Shows the content underneath */
+  backdrop-filter: blur(4px) saturate(125%);
+  -webkit-backdrop-filter: blur(4px) saturate(125%);
+
+  /* Thin glass border */
+  border: 1px solid rgba(255, 255, 255, 0.55);
+
+  box-shadow:
+    0 10px 32px rgba(48, 56, 65, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.form-actions-glass .btn-save {
+  background: #995a5c;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight: 500;
+}
+
+.form-actions-glass .btn-back {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(48, 56, 65, 0.22);
+  color: #303841;
+  border-radius: 15px;
+  padding: 8px 10px;
+}
+
+@media (max-width: 576px) {
+  .form-actions-glass {
+    bottom: 8px;
+    padding: 14px;
+    border-radius: 16px;
+  }
 }
 
 .narrow-form {
@@ -688,11 +746,18 @@ html.page-leaving .page-content {
     border-top: 3px solid #d7b9b9;
     border-radius: 18px;
     box-shadow: 0 10px 26px #2f1e1b0d;
-    transition:
+    /* transition:
       border-color 0.18s ease,
       box-shadow 0.2s ease,
       transform 0.2s ease;
-    animation: overview-card-enter 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: overview-card-enter 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both; */
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+
+    will-change: transform;
   }
 
   body:has(.summary-card) .row.g-3.mb-4> :nth-child(2) .summary-card {
@@ -712,8 +777,12 @@ html.page-leaving .page-content {
 
   body:has(.summary-card) .summary-card:hover {
     border-color: #d9ccc8;
-    box-shadow: 0 14px 30px #2f1e1b14;
-    transform: translateY(-3px);
+    /* box-shadow: 0 14px 30px #2f1e1b14; */
+    /* transform: translateY(-3px); */
+    box-shadow:
+      0 16px 35px rgba(48, 56, 65, 0.12),
+      0 5px 12px rgba(48, 56, 65, 0.05);
+    transform: translateY(-6px) scale(1.015);
   }
 
   body:has(.summary-card) .summary-card:focus-visible,
@@ -802,13 +871,13 @@ html.page-leaving .page-content {
   }
 
   body:has(.summary-card) .page-intro~.table-panel .status-closed {
-    background: #f5e9d6;
-    color: #7a5c2c;
+    background: #f3eaea;
+    color: #995758;
   }
 
   body:has(.summary-card) .page-intro~.table-panel .status-draft {
     background: #f8e9e9;
-    color: #884a4e;
+    color: #7a5c2c;
   }
 
   body:has(.summary-card) .page-intro~.table-panel .btn-outline-secondary {
@@ -1090,4 +1159,10 @@ html.page-leaving .page-content {
 
 .btn-disable:hover {
   background: #C74650;
+}
+
+.btn i {
+  font-size: 16px;
+  margin-right: 6px;
+  vertical-align: middle;
 }

@@ -74,7 +74,17 @@ layoutStart($id ? 'Edit opportunity' : 'Create an opportunity', $user);
                 </section>
             </div><?php endforeach ?>
     </div>
-    <div class="form-actions"><a href="index.php" class="btn btn-outline-secondary">Back</a><button
-            class="btn btn-primary">Save opportunity</button></div>
+    <!-- <div class="form-actions"><a href="index.php" class="btn btn-outline-secondary">Back</a><button
+            class="btn btn-primary">Save</button></div> -->
+    <div class="form-actions-glass">
+        <a href="index.php" class="btn btn-back">
+            Back
+        </a>
+
+        <button type="submit" class="btn btn-save" >
+             Save
+        </button>
+    </div>
+
 </form>
 <?php layoutEnd(); ?>

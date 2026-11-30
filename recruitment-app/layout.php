@@ -23,20 +23,20 @@ function layoutStart(string $title, ?array $user = null): void
         <link rel="icon" href="assets/favicon.ico">
         <link rel="stylesheet" href="assets/bootstrap.min.css">
         <link rel="stylesheet" href="assets/admin.css">
+        <link rel="stylesheet" href="assets/bootstrap-icons-1.13.2/bootstrap-icons.css">
         <script src="assets/admin.js" defer></script>
     </head>
 
     <body>
         <?php if ($user): ?>
             <aside class="sidebar"><a class="brand" href="index.php"><img src="assets/logo.png" alt="Myanmar GSS"><span>Myanmar
-                        GSS<small>RECRUITMENT ADMIN</small></span></a>
-                <nav aria-label="Admin navigation"><a href="index.php" <?= $activeNav === 'recruitment' ? 'aria-current="page"' : '' ?>>▦ &nbsp; Recruitment</a><a href="job.php" <?= $activeNav === 'job' ? 'aria-current="page"' : '' ?>>＋
-                        &nbsp; Create a job</a><?php if ($user['role'] === 'owner'): ?><a href="accounts.php"
-                            <?= $activeNav === 'accounts' ? 'aria-current="page"' : '' ?>>♙ &nbsp; Admin accounts</a><a
-                            href="audit.php" <?= $activeNav === 'audit' ? 'aria-current="page"' : '' ?>>≡ &nbsp; Activity
-                            log</a><?php endif ?><a href="password.php" <?= $activeNav === 'password' ? 'aria-current="page"' : '' ?>>⚿
-                        &nbsp; Change password</a><a href="<?= e($config['public_url']) ?>/recruitment" target="_blank"
-                        rel="noopener">↗ &nbsp; View public website</a></nav>
+                        GSS<small>RECRUITMENT</small></span></a>
+                <nav aria-label="Admin navigation"><a href="index.php" class="nav-link" <?= $activeNav === 'recruitment' ? 'aria-current="page"' : '' ?>><i class="bi bi-grid me-2" aria-hidden="true"></i> Recruitment</a><a href="job.php" class="nav-link" <?= $activeNav === 'job' ? 'aria-current="page"' : '' ?>>
+                        <i class="bi bi-plus-circle me-2" aria-hidden="true"></i> Create a job</a><?php if ($user['role'] === 'owner'): ?><a
+                            href="accounts.php" class="nav-link" <?= $activeNav === 'accounts' ? 'aria-current="page"' : '' ?>><i class="bi bi-person me-2" aria-hidden="true"></i> Admin
+                            accounts</a><a href="audit.php" class="nav-link" <?= $activeNav === 'audit' ? 'aria-current="page"' : '' ?>><i class="bi bi-clock me-2" aria-hidden="true"></i> Activity
+                            log</a><?php endif ?><a href="password.php" class="nav-link" <?= $activeNav === 'password' ? 'aria-current="page"' : '' ?>><i class="bi bi-key me-2" aria-hidden="true"></i> Change password</a><a href="<?= e($config['public_url']) ?>/recruitment" target="_blank"
+                        rel="noopener"><i class="bi bi-box-arrow-up-right me-2" aria-hidden="true"></i> View public website</a></nav>
                 <div class="sidebar-bottom">
                     <strong><?= e($user['username']) ?></strong><small><?= e(ucfirst($user['role'])) ?></small>
                     <form method="post" action="logout.php"><?php csrfField(); ?><button
