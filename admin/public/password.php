@@ -34,6 +34,6 @@ errorAlert($error);
             for="<?= $key ?>" class="form-label"><?= $label ?></label><input class="form-control mb-3" id="<?= $key ?>"
             name="<?= $key ?>" type="password" required <?= $key === 'current_password' ? 'maxlength="16"' : 'minlength="8" maxlength="16"' ?>
             autocomplete="<?= $key === 'current_password' ? 'current-password' : 'new-password' ?>"><?php endforeach ?><button
-        class="btn btn-primary">Change password and sign out</button>
+        class="btn btn-primary btn-create-account"><i class="bi-key me-2" aria-hidden="true"></i>Change password & sign out</button>
 </form>
 <?php layoutEnd(); ?>

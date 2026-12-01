@@ -77,7 +77,7 @@ layoutStart('Recruitment overview', $user);
                 <?php endforeach ?>
             </select></div>
         <div class="col-sm-3 col-lg-1 d-flex align-items-end"><button
-                class="btn btn-outline-secondary w-100">Filter</button></div>
+                class="btn btn-primary w-100"><i class="bi bi-filter"></i></button></div>
     </form>
     <div class="table-responsive">
         <table class="table align-middle mb-0">

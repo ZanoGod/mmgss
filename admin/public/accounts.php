@@ -75,7 +75,7 @@ errorAlert($error);
             </thead>
             <tbody><?php foreach ($accounts as $account): ?>
                     <tr>
-                        <td><?= e($account['username']) ?><?= $account['is_test'] ? ' · local test' : '' ?><?= (int) $account['id'] === (int) $user['id'] ? ' · you' : '' ?>
+                        <td><?= e($account['username']) ?><?= $account['is_admin'] ? ' · Admin' : '' ?><?= (int) $account['id'] === (int) $user['id'] ? ' · you' : '' ?>
                         </td>
                         <td><?= e(ucfirst($account['role'])) ?></td>
                         <td><?= $account['active'] ? 'Enabled' : 'Disabled' ?></td>
@@ -105,6 +105,7 @@ errorAlert($error);
         class="form-select mb-4" id="role" name="role">
         <option value="editor">Editor · manage jobs</option>
         <option value="admin">Admin · manage jobs and accounts</option>
-    </select><button class="btn btn-primary">Create account</button>
+    </select>
+    <button type="submit" class="btn btn-primary btn-create-account"><i class="bi-person-plus" aria-hidden="true"></i>Create account</button>
 </form>
 <?php layoutEnd(); ?>

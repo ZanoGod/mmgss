@@ -40,7 +40,7 @@ function layoutStart(string $title, ?array $user = null): void
                 <div class="sidebar-bottom">
                     <strong><?= e($user['username']) ?></strong><small><?= e(ucfirst($user['role'])) ?></small>
                     <form method="post" action="logout.php"><?php csrfField(); ?><button
-                            class="btn btn-outline-light w-100 mt-3">Sign out</button></form>
+                            class="btn btn-outline-light w-60 mt-3 d-block ms-auto">Sign out</button></form>
                 </div>
             </aside>
         <?php endif ?>
