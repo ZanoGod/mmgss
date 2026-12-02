@@ -56,3 +56,33 @@
     window.setTimeout(() => window.location.assign(destination.href), 180);
   });
 })();
+
+// Password visibility toggle
+const passwordInput = document.getElementById("password");
+const toggleButton = document.getElementById("togglePassword");
+
+if (passwordInput && toggleButton) {
+    const icon = toggleButton.querySelector("i");
+
+    const updateVisibility = () => {
+        const visible = passwordInput.type === "text";
+
+        icon.classList.toggle("bi-eye", visible);
+        icon.classList.toggle("bi-eye-slash", !visible);
+
+        toggleButton.setAttribute(
+            "aria-label",
+            visible ? "Hide password" : "Show password"
+        );
+        toggleButton.setAttribute("aria-pressed", String(visible));
+    };
+
+    toggleButton.addEventListener("click", () => {
+        passwordInput.type =
+            passwordInput.type === "password" ? "text" : "password";
+
+        updateVisibility();
+    });
+
+    updateVisibility();
+}

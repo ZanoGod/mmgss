@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 $appPath = getenv('MMGSS_APP_PATH') ?: __DIR__ . '/../../recruitment-app';
 require $appPath . '/auth.php';

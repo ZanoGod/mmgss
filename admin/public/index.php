@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 require (getenv('MMGSS_APP_PATH') ?: __DIR__ . '/../../recruitment-app') . '/auth.php';
 require_once (getenv('MMGSS_APP_PATH') ?: __DIR__ . '/../../recruitment-app') . '/jobs.php';
@@ -102,8 +103,13 @@ layoutStart('Recruitment overview', $user);
                         <td>
                             <div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-secondary"
                                     href="job.php?id=<?= $job['id'] ?>">View /
-                                    edit</a><?php $actions = match ($job['status']) { 'open' => ['closed' => 'Close', 'archived' => 'Archive'], 'closed' => ['open' => 'Reopen', 'archived' => 'Archive'], 'archived' => ['draft' => 'Restore draft', 'delete' => 'Delete'], default => ['open' => 'Publish', 'archived' => 'Archive']};
-                                    foreach ($actions as $action => $label): ?>
+                                    edit</a><?php $actions = match ($job['status']) {
+                                                'open' => ['closed' => 'Close', 'archived' => 'Archive'],
+                                                'closed' => ['open' => 'Reopen', 'archived' => 'Archive'],
+                                                'archived' => ['draft' => 'Restore draft', 'delete' => 'Delete'],
+                                                default => ['open' => 'Publish', 'archived' => 'Archive']
+                                            };
+                                            foreach ($actions as $action => $label): ?>
                                     <form method="post"
                                         data-confirm="<?= e($label . ' “' . $job['title'] . '”?' . ($action === 'delete' ? ' This permanently removes this posting.' : '')) ?>">
                                         <?php csrfField(); ?><input type="hidden" name="id" value="<?= $job['id'] ?>"><input
